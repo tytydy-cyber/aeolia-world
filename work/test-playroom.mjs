@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 
 const read=name=>readFileSync(new URL('../outputs/'+name,import.meta.url),'utf8');
 const html=read('playroom.html'),js=read('playroom.js'),hub=read('index.html');
-assert.ok(html.includes('DREAMCORE PLAYROOM 04')&&html.includes('playroom.js?v=65')&&html.includes('mobile-controls.js?v=83'),'playroom has its own entry page and current shared mobile controls');
+assert.ok(html.includes('DREAMCORE PLAYROOM 04')&&html.includes('playroom.js?v=66')&&html.includes('mobile-controls.js?v=83'),'playroom has its own entry page and current shared mobile controls');
 assert.ok(hub.includes('class="gate playroom"')&&hub.includes('4つのエリア'),'world select exposes the fourth world');
 for(const asset of ['playroom-rainbow.glb','playroom-soft-play-upgrade.glb','playroom-playground-v2.glb','playroom-child-town-pack.glb','playroom-quiet-split.glb','playroom-town-foreground.glb','playroom-cloud-corridor-v2.glb'])assert.ok(js.includes(asset),`${asset} is placed in the world`);
 assert.ok(js.includes("['PlaygroundTowerV2',[0,0,-56]]")&&js.includes("['PlaygroundNetV2',[-14,0,-55]]")&&js.includes("['PlaygroundSoftClusterV2',[15,0,-55]]"),'playground v2 modules form one asymmetric room without a duplicate floor');
@@ -17,6 +17,7 @@ assert.ok(js.includes('muralPanel(x,10,-37.54')&&js.includes('muralPanel(x,10,-3
 assert.ok(js.includes("spawn:[0,0,25]")&&js.includes("Math.abs(x)<94&&z<64&&z>(endpointOpen?-216:-154)")&&js.includes('limitY:32'),'indoor districts stay bounded until the approved outdoor endpoint opens');
 for(const view of ['playground:{player:[0,0,-42]','town:{player:[52,3,-55]','quiet:{player:[-49,3,-92]','birthday:{player:[48,3,-99]','cloud:{player:[0,3,-130]'])assert.ok(js.includes(view),`${view} has a repeatable debug review pose`);
 assert.ok(js.includes("location.search.includes('debug=1')")&&js.includes("new URLSearchParams(location.search).get('view')"),'fixed review positions are unavailable outside debug mode');
+assert.ok(js.includes('FPS\\n${perfFrames[Math.floor(perfFrames.length*.95)].toFixed(1)} ms p95'),'debug output includes FPS and frame-time measurements');
 const noteConfig=js.slice(js.indexOf('const cfg='),js.indexOf('document.title='));assert.equal((noteConfig.match(/'[^']+','[^']+'\]/g)||[]).length,12,'the expanded world has twelve discoveries');
 for(const safe of ["[0,0,-55,'遊具広場'","[52,3,-63,'子どもの街'","[-49,2,-99,'最後の布団'","[48,2,-106,'誕生日席'","[8,5,-139,'雲の回廊'"])assert.ok(js.includes(safe),`${safe} is outside its solid proxy`);
 assert.equal((js.match(/floorPatch\(\[/g)||[]).length,9,'nine asymmetric floor fields distinguish the entrance and added districts');
